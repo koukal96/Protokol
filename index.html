@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no, date=no, address=no">
     <title>Čestné prohlášení - Control Point s.r.o.</title>
-    <!-- Knihovna pro přímé generování čistého PDF bez hlaviček prohlížeče -->
+    <!-- Knihovna pro přímé generování čistého PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         * {
@@ -17,7 +17,7 @@
             font-family: 'Arial', sans-serif;
             background-color: #f0f2f5;
             color: #000;
-            padding: 2rem;
+            padding: 1rem;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -47,74 +47,84 @@
             background-color: #0052a3;
         }
 
-        /* Vzhled dokumentu */
+        /* Vzhled dokumentu A4 - Přísnější rozměry a okraje */
         .document-wrapper {
             background-color: #fff;
             width: 100%;
-            max-width: 800px;
+            max-width: 794px; /* Přesná šířka A4 v pixelech (96 DPI) */
+            height: auto;
+            min-height: 1123px; /* Přesná výška A4 */
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden; /* Zabrání přetečení */
         }
 
+        /* Upravené okraje a řádkování, aby se vše vešlo */
         .page {
-            padding: 4rem;
-            line-height: 1.6;
-            font-size: 15px;
+            padding: 3rem; /* Zmenšený okraj z 4rem na 3rem */
+            line-height: 1.4; /* Zmenšené řádkování */
+            font-size: 14px; /* Lehce zmenšené písmo (z 15px na 14px) */
             background-color: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
         h1 {
-            font-size: 18px;
+            font-size: 17px;
             text-align: center;
             font-weight: bold;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem; /* Menší mezera pod nadpisem */
             text-transform: uppercase;
         }
 
         .info-block {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
         }
 
         .info-block strong {
             display: inline-block;
-            width: 80px;
+            width: 70px;
         }
 
         ol {
             margin-left: 1.5rem;
-            margin-top: 1rem;
-            margin-bottom: 1rem;
+            margin-top: 0.8rem;
+            margin-bottom: 0.8rem;
         }
 
         ol > li {
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
             padding-left: 0.5rem;
         }
 
         ul {
-            margin-left: 1.5rem;
-            margin-top: 0.5rem;
+            margin-left: 1.2rem;
+            margin-top: 0.4rem;
             list-style-type: disc;
         }
 
         ul > li {
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.2rem; /* Menší mezery mezi odrážkami */
         }
 
+        /* Sekce pro podpis - zajištění, že se neodtrhne */
         .signature-section {
-            margin-top: 5rem;
+            margin-top: auto; /* Zajišťuje, že podpis se drží dole, ale v rámci jedné stránky */
+            padding-top: 3rem; 
             display: flex;
             justify-content: space-between;
+            page-break-inside: avoid; /* Vynutí, aby se blok nerozdělil na dvě stránky */
         }
 
         .signature-box {
-            width: 250px;
+            width: 220px;
             text-align: center;
         }
 
         .line {
             border-bottom: 1px solid #000;
-            margin-bottom: 0.5rem;
-            height: 20px;
+            margin-bottom: 0.3rem;
+            height: 15px;
         }
 
         .italic-note {
@@ -125,15 +135,15 @@
         @media print {
             body { background-color: transparent; padding: 0; }
             .print-btn { display: none; }
-            .document-wrapper { box-shadow: none; max-width: 100%; }
-            @page { margin: 0; }
+            .document-wrapper { box-shadow: none; max-width: 100%; min-height: auto; height: auto; }
+            .page { padding: 2cm 2.5cm; } /* Speciální okraje pro přímý tisk z mobilu */
+            @page { margin: 0; size: A4 portrait; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Po kliknutí se spustí JavaScript funkce pro vytvoření čistého PDF -->
-    <button class="print-btn" onclick="stahnoutPDF()">🖨️ Stáhnout čisté PDF</button>
+    <button class="print-btn" onclick="stahnoutPDF()">🖨️ Stáhnout PDF (1 strana)</button>
 
     <div class="document-wrapper">
         <div id="obsah-dokumentu" class="page">
@@ -187,16 +197,14 @@
         function stahnoutPDF() {
             const element = document.getElementById('obsah-dokumentu');
             
-            // Nastavení pro generátor PDF
             const opt = {
-                margin:       0, // Nulový vnější okraj, protože máme padding uvnitř stránky
+                margin:       [0, 0, 0, 0], // Nulové okraje při generování, vše řeší padding v .page
                 filename:     'Cestne_prohlaseni_Control_Point.pdf',
                 image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true },
-                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+                html2canvas:  { scale: 2, useCORS: true, windowWidth: 800 }, // windowWidth vynutí desktopové zalomení textu
+                jsPDF:        { unit: 'px', format: [794, 1123], orientation: 'portrait' } // Přesné formátování A4
             };
 
-            // Vygeneruje a automaticky stáhne čisté PDF
             html2pdf().set(opt).from(element).save();
         }
     </script>
