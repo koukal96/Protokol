@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tento řádek zakáže iPhonu přeměňovat IČO na modrá telefonní čísla -->
+    <meta name="format-detection" content="telephone=no">
     <title>Čestné prohlášení - Control Point s.r.o.</title>
     <style>
         /* Základní reset a nastavení pozadí */
@@ -111,7 +113,12 @@
             color: #333;
         }
 
-        /* Skrytí tlačítka a stínů při samotném tisku do PDF */
+        /* Nastavení pro samotný tisk - odstranění hlaviček, patiček a stínů */
+        @page {
+            size: A4;
+            margin: 0; /* Zabrání prohlížeči tisknout URL a čísla stránek */
+        }
+
         @media print {
             body {
                 background-color: transparent;
@@ -122,9 +129,9 @@
             }
             .page {
                 box-shadow: none;
-                padding: 0;
                 max-width: 100%;
                 min-height: auto;
+                padding: 2cm; /* Vnitřní okraj, aby text nebyl úplně u kraje papíru */
             }
         }
     </style>
