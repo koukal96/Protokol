@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Čestné prohlášení - Control Point s.r.o.</title>
+    <style>
+        /* Základní reset a nastavení pozadí */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            color: #000;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Tlačítko pro tisk */
+        .print-btn {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: background-color 0.3s;
+        }
+        .print-btn:hover {
+            background-color: #0052a3;
+        }
+
+        /* Styl dokumentu (vzhled papíru A4) */
+        .page {
+            background-color: #fff;
+            width: 100%;
+            max-width: 800px;
+            min-height: 1131px; /* Přibližný poměr A4 */
+            padding: 4rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        h1 {
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+        }
+
+        .info-block {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-block strong {
+            display: inline-block;
+            width: 80px;
+        }
+
+        ol {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        ol > li {
+            margin-bottom: 1rem;
+            padding-left: 0.5rem;
+        }
+
+        ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            list-style-type: disc;
+        }
+
+        ul > li {
+            margin-bottom: 0.3rem;
+        }
+
+        .signature-section {
+            margin-top: 5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .signature-box {
+            width: 250px;
+            text-align: center;
+        }
+
+        .line {
+            border-bottom: 1px solid #000;
+            margin-bottom: 0.5rem;
+            height: 20px;
+        }
+
+        .italic-note {
+            font-style: italic;
+            color: #333;
+        }
+
+        /* Skrytí tlačítka a stínů při samotném tisku do PDF */
+        @media print {
+            body {
+                background-color: transparent;
+                padding: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            .page {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Vytisknout / Uložit jako PDF</button>
+
+    <div class="page">
+        <h1>Čestné prohlášení žadatele k ekonomické skupině<br>a statusu podniku v obtížích</h1>
+
+        <div class="info-block">
+            <p><strong>Žadatel:</strong> Control Point s.r.o.</p>
+            <p><strong>IČO:</strong> 29133751</p>
+        </div>
+
+        <p>Níže podepsaný statutární zástupce žadatele tímto čestně prohlašuje, že:</p>
+
+        <ol>
+            <li>
+                <strong>Žadatel nedisponuje konsolidovanými výkazy</strong> za všechny s ním propojené podniky v rámci ekonomické skupiny.
+            </li>
+            
+            <li>
+                Seznam všech propojených a partnerských podniků v rámci ekonomické skupiny (který plně zahrnuje i 5 podniků s nejvyššími obraty za poslední uzavřené účetní období) a výše vlastnického podílu konečného vlastníka je následující:
+                <ul>
+                    <li><strong>Control Point s.r.o.</strong> (IČO: 29133751) – podíl 100 %</li>
+                    <li><strong>Batuna corp s.r.o.</strong> (IČO: 17935334) – podíl 100 %</li>
+                    <li><strong>Věrovany 2 s.r.o.</strong> (IČO: 08059217) – podíl 100 %</li>
+                    <li><strong>Great hemp s.r.o.</strong> (IČO: 09770054) – podíl 50 %</li>
+                    <li><strong>Original Barber Olomouc, s.r.o.</strong> (IČO: 09401032) – podíl 50 %</li>
+                    <li><strong>Original Barber Haná, s.r.o.</strong> (IČO: 24409596) – podíl 49 % <span class="italic-note">(nově vzniklá společnost dne 21. ledna, za kterou dosud nejsou k dispozici účetní výkazy)</span></li>
+                    <li><strong>Fotovoltaické panely s.r.o.</strong> (IČO: 14216451) – podíl 10 %</li>
+                </ul>
+            </li>
+
+            <li>
+                Celá ekonomická skupina propojených podniků, jejíž je žadatel součástí, <strong>není „podnikem v obtížích“</strong> ve smyslu Nařízení Komise (EU) č. 651/2014 (GBER).
+            </li>
+        </ol>
+
+        <div class="signature-section">
+            <div class="signature-box">
+                <p style="text-align: left;">V Olomouci dne ........................</p>
+            </div>
+            
+            <div class="signature-box">
+                <div class="line"></div>
+                <strong>Radek Trefil</strong><br>
+                jednatel společnosti Control Point s.r.o.
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
